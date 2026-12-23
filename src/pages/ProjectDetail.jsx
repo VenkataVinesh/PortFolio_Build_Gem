@@ -176,9 +176,31 @@ export default function ProjectDetail({ id }) {
         )}
 
         {/* Results as type */}
-        {(d.results || p.metrics) && (
+        {(d.evaluation || d.results || p.metrics) && (
           <Section accent={p.accent} n={++n} label="Results">
-            {d.results ? (
+            {d.evaluation ? (
+              <>
+                <table className="w-full table-fixed text-left text-xs sm:text-base">
+                  <caption className="mb-5 text-left">50 real phishing emails provided by TCS</caption>
+                  <thead>
+                    <tr>
+                      {['Setup', 'Suspicious', 'Uncertain', 'No indicators'].map((label) => (
+                        <th key={label} scope="col" className="break-words pb-3 pr-1 font-medium">{label}</th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {p.phishing.map(([setup, ...counts]) => (
+                      <tr key={setup} className="border-t border-line">
+                        <th scope="row" className="break-words py-3 pr-2 font-normal">{setup}</th>
+                        {counts.map((count, i) => <td key={i}>{count}</td>)}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+                {d.evaluation.map((note) => <p key={note} className="mt-6 leading-relaxed text-bone/85">{note}</p>)}
+              </>
+            ) : d.results ? (
               <>
                 <h3 className="eyebrow mb-2 text-emerald-300">On real data</h3>
                 <dl className="mb-16">

@@ -166,10 +166,11 @@ function Statement() {
   )
 }
 
-/* Two flagship projects as full-bleed tiles that stack as you scroll. */
+/* Three flagship projects as full-bleed tiles that stack as you scroll. */
 function Features() {
   const root = useRef(null)
-  const [tm, pr] = projects
+  const [tm, pr, vl] = projects
+  const vlTilt = useTilt(2.5)
   const tmTilt = useTilt(2.5), prTilt = useTilt(2.5)
   useEffect(() => {
     const el = root.current
@@ -195,7 +196,7 @@ function Features() {
           <div>
             <p className="eyebrow mb-5 text-mute">(02) Selected work</p>
             <h2 className="text-display font-medium leading-[0.9] tracking-[-0.05em]">
-              <Lines lines={['Two projects,', <span key="b" className="font-serif-it tracking-[-0.02em]">on real data.</span>]} />
+              <Lines lines={['Three projects,', <span key="b" className="font-serif-it tracking-[-0.02em]">on real data.</span>]} />
             </h2>
           </div>
         )}
@@ -275,6 +276,38 @@ function Features() {
             </div>
           </a>
         </div>
+
+        {/* VigiLoop */}
+        <div className="md:sticky md:top-[5vh] md:h-[100vh]">
+          <a ref={vlTilt} data-stack-card href={`#/p/${vl.id}`} data-cursor="view"
+            className="group relative block min-h-[640px] md:h-[min(92vh,880px)] overflow-hidden rounded-[22px] border border-line md:rounded-[30px]">
+            <span aria-hidden="true" className="tilt-sheen" />
+            <Atmosphere accent={vl.accent} />
+            <div className="relative z-10 grid md:h-full grid-cols-1 gap-6 p-6 md:grid-cols-12 md:p-12">
+              <div className="flex flex-col justify-between gap-8 md:col-span-5">
+                <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.18em] text-bone/70">
+                  <span>03 · {vl.period}</span>
+                </div>
+                <div>
+                  <p className="eyebrow mb-4 text-bone/70">{vl.kind}</p>
+                  <h3 className="text-[clamp(3.4rem,8.5vw,9rem)] font-medium leading-[0.86] tracking-[-0.055em]">{vl.name}</h3>
+                  <p className="mt-6 max-w-md text-base leading-relaxed text-bone/80 md:text-lg">
+                    {vl.teaser}
+                  </p>
+                  <ul className="mt-6 flex flex-wrap gap-2">{vl.tech.slice(0, 5).map((t) => <li key={t} className="chip bg-ink/30 backdrop-blur-sm">{t}</li>)}</ul>
+                  <span className="mt-8 inline-flex items-center gap-3 text-lg"><span className="link-spectrum">Read the case study</span><ArrowUpRight size={18} className="arrow-nudge" /></span>
+                </div>
+              </div>
+              <ol className="flex flex-col justify-center divide-y divide-line md:col-span-6 md:col-start-7">
+                {vl.highlights.map((line, i) => (
+                  <li key={line} className="flex gap-4 py-3 text-base md:py-7 md:text-2xl">
+                    <span className="eyebrow pt-1 text-emerald-300">0{i + 1}</span>{line}
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </a>
+        </div>
       </div>
     </section>
   )
@@ -283,7 +316,7 @@ function Features() {
 /* Remaining projects on a pinned horizontal track (native swipe on touch). */
 function Track() {
   const root = useRef(null), track = useRef(null), stRef = useRef(null)
-  const rest = projects.slice(2)
+  const rest = projects.slice(3)
 
   useLayoutEffect(() => {
     const el = root.current
@@ -332,7 +365,7 @@ function Track() {
         </div>
         {rest.map((p, i) => (
           <div key={p.id} data-card className="shrink-0 snap-start">
-            <ProjectTile project={p} index={i + 3} />
+            <ProjectTile project={p} index={i + 4} />
           </div>
         ))}
         <div data-card className="flex w-[70vw] shrink-0 snap-start items-center sm:w-[40vw] lg:w-[30vw]">

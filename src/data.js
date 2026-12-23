@@ -131,6 +131,30 @@ export const projects = [
     accent: '#fb7185',
   },
   {
+    id: 'vigiloop',
+    name: 'VigiLoop',
+    kind: 'Independent hackathon prototype, Swiss {ai} Weeks Lausanne',
+    period: 'Dec 2026',
+    summary:
+      'VigiLoop checks a suspicious message, explains the evidence and suggests a next step. With consent, members can share a reduced report so an analyst can warn others about the same scam.',
+    teaser:
+      'Can a scam check help the next person who gets the message? VigiLoop groups related reports so an analyst can review and approve a warning.',
+    highlights: [
+      'Rules and approved warnings set the initial verdict',
+      'Apertus can only make the verdict more cautious',
+      'An analyst approves every community warning',
+    ],
+    tech: ['Python', 'FastAPI', 'Next.js', 'Apertus 1.5 70B'],
+    accent: '#34d399',
+    repo: 'https://github.com/VenkataVinesh/VigiLoop',
+    phishing: [
+      ['Rules only', 12, 35, 3],
+      ['Rules + Apertus 1.5 70B', 38, 11, 1],
+      ['Rules + Gemma 4 31B', 35, 13, 2],
+      ['Rules + Mistral Small 4', 35, 14, 1],
+    ],
+  },
+  {
     id: 'maintenance-copilot',
     motif: 'EN · FR · DE', // ghost type on the home tile; restates a highlight below
     name: 'Maintenance Copilot',
@@ -341,6 +365,33 @@ export const projectDetails = {
       'Still in progress: calibration at several sensor heights, and a combined robust-plus-network approach.',
       'The neural network invents surfaces on single peaks, so it does not make the final decision.',
       'Code is private (lab project); details on request.',
+    ],
+  },
+
+  vigiloop: {
+    tint: { a: [0.04, 0.30, 0.23], b: [0.08, 0.52, 0.38] },
+    problem:
+      'Scams change faster than warnings spread. Someone who spots a scam may never reach the next person who receives it, especially if the sender changes the address or language.',
+    buildLabel: 'What we built',
+    teamNote: 'I worked on the backend, AI and integration for the TCS challenge at Swiss {ai} Weeks Lausanne.',
+    build: [
+      'Rules and approved warnings give an initial verdict of suspicious, uncertain or no indicators detected. Finding no indicators never means a message is safe.',
+      'With consent, Apertus reads masked text and explains it in the member’s language. Fixed conditions allow it to make the verdict more cautious. It cannot lower the warning level. If the model is unavailable, the rules still answer and the screen says so. We trained no model.',
+      'Members opt in separately to model reading, address checks and sharing. Reports store indicators and fingerprints without the message. Three related reports form a campaign.',
+      'An analyst reviews and approves each warning before publication. Apertus can flag a familiar scheme in another language or at a new address as a possible match.',
+    ],
+    evaluation: [
+      'Single runs on 4–5 December 2026. We adjusted rules after seeing the TCS emails. All were scams, so this set cannot measure false alarms. The runs predate the final hardening pass.',
+      'Sealed synthetic messages, rules + Apertus. Of 40 scams, 13 were suspicious, 26 uncertain and 1 had no indicators. Of 40 legitimate messages, 3 were flagged, 22 uncertain and 15 clear. Tuning on the development set did not change the sealed scam verdicts.',
+      '4,493 deduplicated legitimate English SMS from UCI, rules only. There were 0 false alarms and 1,476 uncertain verdicts.',
+      '11 genuine official emails from one inbox on 5 December, rules + Apertus. After a fix, 0 suspicious, 9 uncertain, 2 no indicators. Before the fix, 3 were marked suspicious. We changed the rule after seeing these emails because it treated “Refund Policy” in a footer as a refund lure.',
+      'The system rarely cleared a scam but was often unsure. The inbox sample was small and model judgments can vary between runs. False alarms on real legitimate email have not been measured.',
+    ],
+    limits: [
+      'Scammers can evade keyword rules. Masking can miss names and postal addresses. Address checks rely on one DNS block list.',
+      'Analysts share one token and the prototype has no rate limiting.',
+      'Native speakers have not reviewed machine translations. Some newer analyst screens are partly English only. Agency news starts from a saved snapshot and updates on request.',
+      'The model simulates reactions from 30 invented members. The rehearsal cannot show whether a warning works.',
     ],
   },
 

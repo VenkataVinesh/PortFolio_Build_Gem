@@ -77,9 +77,9 @@ export const languages = [
 // Only skills that a project on the résumé actually shows. Same four groups as the résumé.
 export const skills = [
   { group: 'Languages', items: ['Python', 'TypeScript'] },
-  { group: 'ML / DL', items: ['PyTorch (LSTM, 1-D U-Net)', 'Statsmodels (ARIMA, GARCH)', 'Time-series forecasting', 'Signal processing', 'Model selection (BIC)'] },
+  { group: 'ML / DL', items: ['PyTorch (LSTM, 1-D U-Net)', 'Statsmodels (ARIMA, GARCH)', 'Time-series forecasting', 'Walk-forward evaluation', 'Signal processing', 'Model selection (BIC)'] },
   { group: 'LLM and data', items: ['LLM prompting pipelines', 'Retrieval over documents', 'NumPy / SciPy (least squares)', 'Pandas'] },
-  { group: 'Engineering', items: ['FastAPI', 'React', 'Docker', 'Qt', 'multiprocessing', 'pytest', 'Git'] },
+  { group: 'Engineering', items: ['FastAPI', 'React', 'Next.js', 'Supabase', 'Docker', 'Qt', 'multiprocessing', 'pytest', 'Git'] },
 ]
 
 export const projects = [

@@ -41,7 +41,8 @@ dd { color: var(--muted); font-size: 0.95rem; }
 .jump a { padding: 0.35rem 0; text-decoration: none; }
 .home main { padding: 0 clamp(1.5rem, 5vw, 4.5rem); max-width: 54rem; min-width: 0; }
 .home main section { padding-top: 4.5rem; }
-.squares { padding-top: clamp(2.5rem, 9vh, 6rem); }
+.core { padding-top: 1.5rem; }
+.squares { padding-top: clamp(2rem, 6vh, 4rem); }
 .grid { display: grid; grid-template-columns: repeat(10, 1fr); gap: 0.5rem; max-width: 30rem; }
 i, .key { display: block; aspect-ratio: 1; border: 1px solid var(--muted); }
 i.rules, .key.rules { background: var(--ink); border-color: var(--ink); }
@@ -51,7 +52,7 @@ i.model, .key.model { background: var(--accent); border-color: var(--accent); }
 .squares figcaption .quiet { margin-top: 0.5rem; }
 @media (prefers-reduced-motion: no-preference) {
   i.rules, i.model { animation: fill 0.2s calc(var(--i) * 18ms) both; }
-  @keyframes fill { from { background: transparent; border-color: var(--muted); } }
+  @keyframes fill { from { opacity: 0.15; } }
 }
 article { padding: 2.75rem 0; border-top: 1px solid var(--rule); }
 article .figure { font-size: clamp(4rem, 9vw, 7rem); line-height: 0.95; }

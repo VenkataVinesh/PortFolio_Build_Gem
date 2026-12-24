@@ -1,12 +1,11 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { projects, projectDetails } from './data.js'
+import { featured } from './site/content.js'
 
 test('VigiLoop is featured once with the README phishing verdicts and evaluation caveats', () => {
-  const featured = projects.slice(0, 3)
-  assert.deepEqual(featured.map(p => p.id), ['triagemate', 'precitec', 'vigiloop'])
-  assert.equal(projects.filter(p => p.id === 'vigiloop').length, 1)
-  assert.deepEqual(featured[2].phishing, [
+  assert.equal(featured.filter(p => p.name === 'VigiLoop').length, 1)
+  assert.deepEqual(projects.find(p => p.id === 'vigiloop').phishing, [
     ['Rules only', 12, 35, 3],
     ['Rules + Apertus 1.5 70B', 38, 11, 1],
     ['Rules + Gemma 4 31B', 35, 13, 2],

@@ -96,11 +96,7 @@ export const projects = [
       'Priority computed with an explicit ITIL urgency x impact matrix instead of a trained model',
       'Tickets used as a retrieval library rather than training data, with the LLM used only where judgment was needed',
     ],
-    // Shortened summary for the home tile; same claims as `summary`.
-    teaser:
-      'A triage co-pilot for service desks: PII and prompt-injection screening, routing, a priority with a written reason, and a drafted reply an analyst approves, edits or rejects.',
     tech: ['Python', 'FastAPI', 'React', 'TypeScript', 'Azure AI Foundry', 'SQLite', 'Docker', 'Azure Container Apps'],
-    accent: '#f59e0b',
     repo: 'https://github.com/DaPres/SwissAiWeeks_Team_8',
     screenshots: [
       { src: './projects/triagemate/intake.webp', alt: 'TriageMate intake screen: describe the problem, sample tickets to try' },
@@ -128,7 +124,6 @@ export const projects = [
     ],
     tech: ['Python', 'NumPy / SciPy', 'PyTorch', 'Qt', 'pytest'],
     codePrivate: true,
-    accent: '#fb7185',
   },
   {
     id: 'vigiloop',
@@ -145,7 +140,6 @@ export const projects = [
       'An analyst approves every community warning',
     ],
     tech: ['Python', 'FastAPI', 'Next.js', 'Apertus 1.5 70B'],
-    accent: '#34d399',
     repo: 'https://github.com/VenkataVinesh/VigiLoop',
     phishing: [
       ['Rules only', 12, 35, 3],
@@ -156,7 +150,6 @@ export const projects = [
   },
   {
     id: 'maintenance-copilot',
-    motif: 'EN · FR · DE', // ghost type on the home tile; restates a highlight below
     name: 'Maintenance Copilot',
     kind: 'Agent over Sensor Telemetry and Manuals',
     period: 'Nov 2026 – in progress',
@@ -170,11 +163,9 @@ export const projects = [
       'Synthetic fault scenarios always labelled synthetic',
     ],
     tech: ['Python', 'PyTorch', 'FastAPI', 'Docker'],
-    accent: '#a78bfa',
   },
   {
     id: 'asset',
-    motif: 'vs naive', // ghost type on the home tile
     name: 'Asset Price Prediction Platform',
     kind: 'LSTM and ARIMA vs a Naive Baseline',
     period: 'Jan 2026 – Jun 2026',
@@ -198,11 +189,9 @@ export const projects = [
     screenshots: [
       { src: './projects/asset/dashboard.webp', w: 1600, h: 1301, small: './projects/asset/dashboard-800.webp', alt: 'Asset dashboard: simulated AAPL history, LSTM forecast with validation-residual band, SIMULATED DATA badge, and walk-forward MAE against naive' },
     ],
-    accent: '#22d3ee',
   },
   {
     id: 'veltrix',
-    motif: '94.75%', // ghost type on the home tile; restates a highlight below
     name: 'Veltrix',
     kind: 'Market Analytics and Forecasting Terminal',
     period: 'Dec 2025 – Present',
@@ -227,11 +216,9 @@ export const projects = [
       { src: './projects/veltrix/command-palette.webp', w: 1600, h: 1000, alt: 'Veltrix command palette (⌘K) filtering symbols for "eth"' },
       { src: './projects/veltrix/trade.webp', w: 1600, h: 1000, alt: 'Veltrix paper-trade view: BTC/USD chart and a buy ticket against live prices; no real order is placed' },
     ],
-    accent: '#06b6d4',
   },
   {
     id: 'rl',
-    motif: 'Q · SARSA', // ghost type on the home tile
     name: 'Reinforcement Learning Lab',
     kind: 'Tabular RL from Scratch',
     period: 'Feb 2026 – May 2026',
@@ -252,11 +239,9 @@ export const projects = [
     metricsTone: 'neutral',
     tech: ['Python', 'NumPy', 'Matplotlib', 'pytest'],
     repo: 'https://github.com/VenkataVinesh/Reinforcement-Learning-Lab',
-    accent: '#818cf8',
   },
   {
     id: 'portfolio',
-    motif: 'max Sharpe', // ghost type on the home tile
     name: 'Portfolio Optimization',
     kind: 'Markowitz Mean-Variance',
     period: '2026',
@@ -275,11 +260,9 @@ export const projects = [
     metricsTag: 'Synthetic',
     tech: ['Python', 'SciPy', 'NumPy', 'Matplotlib', 'pytest'],
     repo: 'https://github.com/VenkataVinesh/Portfolio-Optimization-Dashboard',
-    accent: '#34d399',
   },
   {
     id: 'weather',
-    motif: 'noise floor', // ghost type on the home tile
     name: 'Weather Time-Series Forecasting',
     kind: 'LSTM vs Baselines on a Known Noise Floor',
     period: 'Jun 2025 – Jul 2025',
@@ -300,7 +283,6 @@ export const projects = [
     metricsTag: 'Synthetic',
     tech: ['Python', 'PyTorch', 'Statsmodels', 'Matplotlib', 'pytest'],
     repo: 'https://github.com/VenkataVinesh/Weather-Time-Series-Forecasting',
-    accent: '#14b8a6',
   },
 ]
 
@@ -326,10 +308,9 @@ export const experience = [
 ]
 
 // Per-project case-study content, grounded in each repo's README. No invented
-// metrics. The site deliberately has no diagrams or charts: results render as type.
+// metrics.
 export const projectDetails = {
   precitec: {
-    tint: { a: [0.45, 0.10, 0.18], b: [0.72, 0.20, 0.30] },
     problem:
       'The LTDS lab wanted live surface-height measurement from a PRECITEC CHRocodile CLS 2 confocal line sensor using its own Python software. The sensor measures 1,200 points along a line at once; each point gives a 200-pixel colour spectrum, and each reflecting surface makes one peak (a glass slide gives two). When two surfaces are very close their peaks overlap, and the vendor software reports one wrong height. Delivered on 22 October 2026 by a team of four: two teammates built acquisition, the viewer, the top view and the sensor API; a fourth teammate and I built the peak detection.',
     buildLabel: 'My approach',
@@ -358,18 +339,16 @@ export const projectDetails = {
       runtime: 'Runtime of the robust detector: about 2 s per 1,200-channel line live with warm start, and 22 to 37 s for the first image.',
     },
     outcome:
-      'A detector that runs live inside the lab\'s Python app and, on a real glass slide, finds exactly the two surfaces that are there where the Gaussian baseline found four. It reaches the limit set by the current 5.6% knowledge of the peak shape, so better calibration is the next step. The neural network finds more very close pairs but invents surfaces on single peaks, so the robust detector makes the final decision.',
+      'It reaches the limit set by the current 5.6% knowledge of the peak shape, so better calibration is the next step.',
     limitsLabel: 'Limits and what is unfinished',
     limits: [
-      'Only two results are on real data: 2 surfaces on 120/120 glass-slide channels, and the 0.77 FWHM pair. The close-pair detection rates come from a simulated benchmark.',
+      'Only the two results measured on the real sensor are on real data. The close-pair detection rates come from a simulated benchmark.',
       'Still in progress: calibration at several sensor heights, and a combined robust-plus-network approach.',
       'The neural network invents surfaces on single peaks, so it does not make the final decision.',
-      'Code is private (lab project); details on request.',
     ],
   },
 
   vigiloop: {
-    tint: { a: [0.04, 0.30, 0.23], b: [0.08, 0.52, 0.38] },
     problem:
       'Scams change faster than warnings spread. Someone who spots a scam may never reach the next person who receives it, especially if the sender changes the address or language.',
     buildLabel: 'What we built',
@@ -396,7 +375,6 @@ export const projectDetails = {
   },
 
   triagemate: {
-    tint: { a: [0.30, 0.20, 0.04], b: [0.56, 0.36, 0.08] },
     problem:
       'Operational service desks need a triage step that gets the ticket to the right team with the right priority, fast, without either a black-box model or a human reading every line. Built at the Swiss {ai} Weeks Zurich Hackathon for the Swiss Life challenge, over 24 to 25 September 2026, as a team project.',
     buildLabel: 'What we built',
@@ -408,8 +386,6 @@ export const projectDetails = {
       'Used the tickets as a retrieval library for similar past cases rather than as training data, and used the LLM only where judgment was genuinely needed: classification, routing and drafting.',
       'Drafted a response for each ticket that an analyst can approve, edit or reject rather than sending automatically.',
     ],
-    outcome:
-      'A triage co-pilot that keeps the parts needing judgment testable: priority comes from an explicit matrix rather than a model trained on effectively random labels, and every drafted response goes through an analyst before it reaches anyone.',
     limits: [
       'Built in a 24 to 25 September 2026 hackathon timeframe, as a team project for the Swiss Life challenge.',
       'The training data\'s priority labels were unusable, so priority is rule-based rather than learned.',
@@ -417,20 +393,17 @@ export const projectDetails = {
   },
 
   veltrix: {
-    tint: { a: [0.05, 0.40, 0.52], b: [0.10, 0.62, 0.72] },
     problem:
       'Most market tools hand you a number and ask you to trust it. Veltrix was built the other way round: every BUY or SELL call exposes the indicators that produced it and the weight each one carried, and every forecast reports a confidence that was measured out of sample rather than fitted in it.',
     build: [
       'Built a signal engine that scores RSI, MACD, Bollinger bands, EMA/SMA trend and volume, sums the weighted votes, normalises the result to the range -1 to +1 and thresholds at 0.3. The full vote breakdown is shown in the interface, so a recommendation can be argued with.',
-      'Validated forecasts walk-forward rather than on a single split. Pooled across 1,500 out-of-sample calls the directional hit-rate is 50.2 per cent with z = 0.16, which is a coin flip. The terminal reports that rather than a tuned backtest figure, and an earlier n=40 run that showed a far more exciting spread was traced to small-sample noise and discarded.',
-      'Replaced an EWMA volatility estimate with GARCH(1,1) after measuring that the EWMA intervals were delivering only 91.67 per cent coverage against a 95 per cent nominal band. The GARCH model brought measured coverage to 94.75 per cent. The band is the part of the forecast worth using.',
+      'Validated forecasts walk-forward rather than on a single split. An earlier n=40 run that showed a far more exciting result was traced to small-sample noise and discarded.',
+      'Replaced an EWMA volatility estimate with GARCH(1,1) after measuring that the EWMA intervals were too narrow. The band is the part of the forecast worth using.',
       'Built and benchmarked ridge regression and gradient-boosted stumps as alternatives, then cut both: RMSE changed by under 1%, hit-rates moved toward 50%, and they were 123 to 443 times slower.',
       'Migrated off an earlier FastAPI, PostgreSQL and Redis backend. Responsibilities now live in Next.js route handlers and Supabase, with row-level security on the Postgres tables and a seeded paper portfolio per account.',
     ],
-    outcome:
-      'A terminal that will tell you when it has no edge. The directional forecast does not beat a coin flip and says so; what is genuinely calibrated is the prediction interval, and the interface points you at the band rather than the midline. Paper trading only, with no broker integration and no order execution.',
     limits: [
-      'The directional forecast has no measured edge. Use the interval, not the midline.',
+      'Use the prediction interval, not the midline.',
       'Sell orders are not implemented and the control is visibly disabled.',
       'Paper trading only. No broker integration, and no order leaves the browser.',
     ],
@@ -447,7 +420,7 @@ export const projectDetails = {
       'Served forecasts from FastAPI to a React dashboard. Every response carries "simulated": true and the UI shows a SIMULATED DATA badge. Tests cover causality, train-only scaling, AIC selection and API labelling.',
     ],
     outcome:
-      'On a random walk the best forecast is the last price, and the harness shows exactly that: AIC picks ARIMA(0,1,0), the naive model, on two of three series, and the LSTM lands within a few percent of naive but never below it. The evaluation is the deliverable, and it is ready for a real price series.',
+      'The LSTM lands within a few percent of naive but never below it. The evaluation is the deliverable, and it is ready for a real price series.',
     limits: [
       'No real market data has been evaluated yet. The loader accepts a date,close CSV, but any claim about real prices needs that run first.',
       'A single LSTM seed in the evaluation, a 100-day test window and no hyperparameter search.',
@@ -483,7 +456,7 @@ export const projectDetails = {
       'Ran both agents on the same environment, seeds and schedule, 10 seeds × 1,000 episodes, with tests that check the only difference is the bootstrap target.',
     ],
     outcome:
-      'Both agents learn the optimal 8-step path on every seed. SARSA scores slightly higher during training (2.60 against 2.45) because it learns the value of the policy it actually follows, exploration included, but the gap is about one standard deviation: on a grid this small it is a tendency, not a finding.',
+      'The score gap between the two agents is about one standard deviation: on a grid this small it is a tendency, not a finding.',
     limits: [
       'A 25-state tabular problem: it shows the update rules, not anything about scale, and there is no function approximation.',
       'The pit sits off the optimal route, so the classic cliff-walking contrast (SARSA choosing a safer path) does not show up here.',
@@ -509,13 +482,3 @@ export const projectDetails = {
     ],
   },
 }
-
-// Headline figures for the home page. Each one is restated from a project entry
-// above (metrics or highlights); nothing here is new. `tag` says where each
-// was measured: real sensor, real data, or real out-of-sample runs.
-export const figures = [
-  { v: '120/120', k: 'real glass-slide channels with exactly 2 surfaces found', from: 'precitec', tag: 'Real sensor' },
-  { v: '0.77 FWHM', k: 'closest pair resolved on a live frame', from: 'precitec', tag: 'Real sensor' },
-  { v: '173', k: 'unique descriptions inside a 20,000-ticket dataset', from: 'triagemate', tag: 'Real data' },
-  { v: '94.75%', k: 'interval coverage vs 95% nominal, GARCH(1,1)', from: 'veltrix', tag: 'Out of sample' },
-]

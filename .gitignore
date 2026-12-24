@@ -26,5 +26,3 @@ dist-ssr
 # Local editor/agent config
 .claude/
 
-# Raw scene clips (frames are cut into public/scenes by scripts/frames.mjs)
-scenes-src/

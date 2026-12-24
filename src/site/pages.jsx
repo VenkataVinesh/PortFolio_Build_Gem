@@ -1,7 +1,7 @@
 // Every page of the site, rendered to plain HTML at build time. No script runs in the browser
 // except the old-link redirect.
 import { renderToStaticMarkup } from 'react-dom/server'
-import { projects, projectDetails, skills, experience, certification } from '../data.js'
+import { projects, projectDetails, skills, experience, certification, resumes } from '../data.js'
 import {
   about, asset, building, education, featured, goal, languages, links, more, profile, sentence, where,
 } from './content.js'
@@ -30,89 +30,148 @@ function Contact() {
   )
 }
 
-const W = 1000
-const H = 150
-const x = (episode) => (Math.log(episode / 20) / Math.log(1000 / 20)) * W
-const y = (reward) => 4 + ((3 - reward) / 42) * (H - 8)
-const line = curve.q_learning.map(([e, r], i) => `${i ? 'L' : 'M'}${x(e).toFixed(1)} ${y(r).toFixed(1)}`).join('')
+const phishing = projects.find((p) => p.id === 'vigiloop').phishing
+const rulesOnly = phishing[0][1]
+const withModel = phishing[1][1]
+const total = phishing[0][1] + phishing[0][2] + phishing[0][3]
+
+function Squares() {
+  return (
+    <figure className="squares">
+      <div className="grid" role="img"
+        aria-label={`Of ${total} scam emails, rules alone marked ${rulesOnly} as suspicious. Adding the Apertus model marked ${withModel}.`}>
+        {Array.from({ length: total }, (_, i) => (
+          <i key={i} className={i < rulesOnly ? 'rules' : i < withModel ? 'model' : ''} style={{ '--i': i }} />
+        ))}
+      </div>
+      <figcaption>
+        <p><span className="key rules" /> {rulesOnly} of {total} scam emails marked suspicious by rules alone</p>
+        <p><span className="key model" /> {withModel - rulesOnly} more when the Apertus model also reads them</p>
+        <p className="quiet">
+          VigiLoop on the TCS hackathon set. All were scams, so this cannot measure false alarms, and we adjusted the
+          rules after seeing them.
+        </p>
+      </figcaption>
+    </figure>
+  )
+}
+
+const Tags = ({ items }) => <ul className="tags" aria-label="Tools">{items.map((t) => <li key={t}>{t}</li>)}</ul>
+
+const sections = [['work', 'Best work'], ['more', 'All projects'], ['resume', 'Résumé'], ['contact', 'Contact']]
 
 function Home() {
   return (
-    <main className="home">
-      <header>
-        <h1>{name}</h1>
-        <p className="goal">{goal}</p>
+    <div className="home">
+      <header className="rail">
+        <p className="name">{name}</p>
+        <h1>{goal}</h1>
         <p className="sentence">{sentence}</p>
         <Links />
+        <p className="where">{where}</p>
+        <nav className="jump" aria-label="On this page">
+          {sections.map(([id, label]) => <a key={id} href={`#${id}`}>{label}</a>)}
+        </nav>
       </header>
 
-      <figure className="curve">
-        <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" role="img"
-          aria-label="Reward per episode for a Q-learning agent, rising from about minus 36 to about plus 2 over 1,000 episodes.">
-          <line x1="0" x2={W} y1={y(3)} y2={y(3)} className="best" />
-          <path d={line} />
-        </svg>
-        <figcaption className="quiet">
-          A Q-learning agent learning a 5×5 grid. Reward per episode, mean of 10 seeds, log scale. Dashed: the best
-          possible score. From my <a href={asset('./work/rl/')}>Reinforcement Learning Lab</a>.
-        </figcaption>
-      </figure>
+      <main>
+        <Squares />
 
-      <section aria-labelledby="work">
-        <h2 id="work">Selected work</h2>
-        {featured.map((p) => (
-          <article key={p.name}>
-            <div>
-              <h3>{p.name}</h3>
-              <p className="quiet">{p.tag}</p>
-              <p className="problem">{p.problem}</p>
+        <section aria-labelledby="work">
+          <h2 id="work">Best work</h2>
+          {featured.map((p) => (
+            <article key={p.name}>
+              <p className="figure">{p.figure}</p>
+              <p className="result">{p.result}</p>
+              <p className="quiet">{p.label}</p>
+              <h3>{p.name} <span className="quiet">{p.tag}</span></h3>
+              <p>{p.problem}</p>
+              <ul className="points">{p.points.map((t) => <li key={t}>{t}</li>)}</ul>
+              {p.shot && (
+                <img src={asset(p.shot.small)} width={p.shot.w} height={p.shot.h} alt={p.shot.alt} loading="lazy" />
+              )}
+              <Tags items={p.tech} />
               <div className="proj-links">
                 {p.links.map((l) => <a key={l.label} href={l.href}>{l.label}<span className="sr"> for {p.name}</span></a>)}
               </div>
-            </div>
-            <div className="result">
-              <p className="figure">{p.figure}</p>
-              <p>{p.result}</p>
-              <p className="quiet">{p.label}</p>
-            </div>
+            </article>
+          ))}
+        </section>
+
+        <section aria-labelledby="more">
+          <h2 id="more">All projects</h2>
+          {more.map((p) => (
+            <article key={p.id} className="brief">
+              <h3>{p.name}</h3>
+              <p className="quiet">{p.kind}. {p.period}</p>
+              <p>{p.summary}</p>
+              {p.metrics && (
+                <p className="metric">
+                  <strong>{p.metrics[0].v}</strong> {p.metrics[0].k}
+                  {p.metricsTag && <span className="quiet"> ({p.metricsTag})</span>}
+                </p>
+              )}
+              <Tags items={p.tech} />
+              <div className="proj-links">
+                {p.repo && <a href={p.repo}>Code<span className="sr"> for {p.name}</span></a>}
+                <a href={p.href}>Case study<span className="sr"> for {p.name}</span></a>
+              </div>
+            </article>
+          ))}
+          <article className="brief">
+            <h3>Currently building</h3>
+            <p>{building}</p>
           </article>
-        ))}
-      </section>
+        </section>
 
-      <section className="more" aria-labelledby="more">
-        <h2 id="more">More work</h2>
-        <ul>
-          {more.map((m) => (
-            <li key={m.name}>
-              <a href={m.href}>{m.name}</a>
-              <span>{m.line}</span>
-            </li>
-          ))}
-        </ul>
-        <h3>Currently building</h3>
-        <p>{building}</p>
-      </section>
+        <section aria-labelledby="resume">
+          <h2 id="resume">Résumé</h2>
+          <p>{about}</p>
+          <p className="downloads">
+            {resumes.map((r) => (
+              <a key={r.lang} href={asset(r.file)} download={r.download}>Download PDF, {r.label}</a>
+            ))}
+          </p>
 
-      <section className="about" aria-labelledby="about">
-        <h2 id="about">About</h2>
-        <p>{about}</p>
-        <dl>
-          {education.map((e) => (
-            <div key={e.school}>
-              <dt>{e.school}</dt>
-              <dd>{e.award}. {e.period}</dd>
+          <h3>Education</h3>
+          <dl>
+            {education.map((e) => (
+              <div key={e.school}>
+                <dt>{e.school}</dt>
+                <dd>{e.award}. {e.programme}. {e.period}</dd>
+                <dd>{e.note}</dd>
+              </div>
+            ))}
+          </dl>
+
+          <h3>Skills</h3>
+          <dl>
+            {skills.map((s) => <div key={s.group}><dt>{s.group}</dt><dd>{s.items.join(', ')}</dd></div>)}
+          </dl>
+
+          <h3>Leadership and teams</h3>
+          <dl>
+            {experience.map((e) => (
+              <div key={e.role}><dt>{e.role}, {e.org}</dt><dd>{e.period}. {e.note}</dd></div>
+            ))}
+          </dl>
+
+          <h3>Certification and languages</h3>
+          <dl>
+            <div>
+              <dt>{certification.name}</dt>
+              <dd>{certification.issuer}, {certification.instructor}. {certification.date}. Credential {certification.credentialId}</dd>
             </div>
-          ))}
-          <div>
-            <dt>Languages</dt>
-            <dd>{languages.map((l) => `${l.name} (${l.level})`).join(', ')}</dd>
-          </div>
-        </dl>
-        <p className="next"><a href={asset('./about/')}>Skills, coursework and leadership</a></p>
-      </section>
+            <div>
+              <dt>Languages</dt>
+              <dd>{languages.map((l) => `${l.name} (${l.level})`).join(', ')}</dd>
+            </div>
+          </dl>
+        </section>
 
-      <Contact />
-    </main>
+        <Contact />
+      </main>
+    </div>
   )
 }
 
@@ -137,6 +196,27 @@ function Figures({ items, label }) {
         </div>
       ))}
     </div>
+  )
+}
+
+const W = 1000
+const H = 150
+const x = (episode) => (Math.log(episode / 20) / Math.log(1000 / 20)) * W
+const y = (reward) => 4 + ((3 - reward) / 42) * (H - 8)
+const line = curve.q_learning.map(([e, r], i) => `${i ? 'L' : 'M'}${x(e).toFixed(1)} ${y(r).toFixed(1)}`).join('')
+
+function Curve() {
+  return (
+    <figure className="curve">
+      <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" role="img"
+        aria-label="Reward per episode for a Q-learning agent, rising from about minus 36 to about plus 2 over 1,000 episodes.">
+        <line x1="0" x2={W} y1={y(3)} y2={y(3)} className="best" />
+        <path d={line} />
+      </svg>
+      <figcaption className="quiet">
+        Q-learning reward per episode, mean of 10 seeds, log scale. Dashed: the best possible score.
+      </figcaption>
+    </figure>
   )
 }
 
@@ -184,6 +264,7 @@ function Case({ project }) {
       )}
       {project.dataNote && !project.metricsTag && <p className="data-label">{project.dataNote}</p>}
 
+      {project.id === 'rl' && <Curve />}
       {first && image(first, true)}
       {shots.map((s) => image(s))}
 
@@ -224,44 +305,6 @@ function Case({ project }) {
         <p className="quiet built">Built with {project.tech.join(', ')}.</p>
       </section>
 
-      <Contact />
-    </main>
-  )
-}
-
-function About() {
-  return (
-    <main className="case">
-      <Top />
-      <header><h1>Background</h1></header>
-      <section aria-labelledby="skills">
-        <h2 id="skills">Skills</h2>
-        <dl>
-          {skills.map((s) => (
-            <div key={s.group}><dt>{s.group}</dt><dd>{s.items.join(', ')}</dd></div>
-          ))}
-        </dl>
-      </section>
-      <section aria-labelledby="study">
-        <h2 id="study">Studies</h2>
-        <dl>
-          {education.map((e) => (
-            <div key={e.school}><dt>{e.school}, {e.programme}</dt><dd>{e.note}</dd></div>
-          ))}
-          <div>
-            <dt>{certification.name}</dt>
-            <dd>{certification.issuer}, {certification.instructor}. {certification.date}. Credential {certification.credentialId}</dd>
-          </div>
-        </dl>
-      </section>
-      <section aria-labelledby="lead">
-        <h2 id="lead">Leadership and teams</h2>
-        <dl>
-          {experience.map((e) => (
-            <div key={e.role}><dt>{e.role}, {e.org}</dt><dd>{e.period}. {e.note}</dd></div>
-          ))}
-        </dl>
-      </section>
       <Contact />
     </main>
   )
@@ -324,7 +367,6 @@ export const pages = [
     home: true,
     body: <Home />,
   },
-  { path: 'about/', title: `Background | ${name}`, description: 'Skills, studies and leadership.', body: <About /> },
   ...projects.filter((p) => projectDetails[p.id]).map((p) => ({
     path: `work/${p.id}/`,
     title: `${p.name} case study | ${name}`,

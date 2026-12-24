@@ -24,6 +24,8 @@ const study = (id) => asset(`./work/${id}/`)
 export const featured = [
   {
     name: 'VigiLoop',
+    points: byId.vigiloop.highlights,
+    tech: byId.vigiloop.tech,
     tag: 'Independent hackathon prototype, Dec 2026',
     problem: 'Scams change faster than warnings spread. VigiLoop checks a message and helps warn the next person. I worked on the backend, AI and integration.',
     figure: '0',
@@ -33,11 +35,14 @@ export const featured = [
   },
   {
     name: 'Veltrix',
+    points: [byId.veltrix.highlights[0], byId.veltrix.highlights[3], 'Ridge regression and gradient-boosted stumps benchmarked, then cut'],
+    tech: byId.veltrix.tech,
     tag: 'Market analytics terminal',
     problem: 'Most market tools give you a number and ask you to trust it. This one shows how it got there.',
     figure: '94.75%',
     result: 'coverage for a 95% prediction interval',
     label: '1,500 walk-forward calls. Price direction scored 50.2%, so no edge there.',
+    shot: byId.veltrix.screenshots[0],
     links: [
       { label: 'Code', href: byId.veltrix.repo },
       { label: 'Live demo', href: byId.veltrix.demo },
@@ -46,6 +51,8 @@ export const featured = [
   },
   {
     name: 'PRECITEC peak detection',
+    points: byId.precitec.highlights.slice(1),
+    tech: byId.precitec.tech,
     tag: 'LTDS lab, École Centrale de Lyon. Team of 4',
     problem: 'When two surfaces are very close, the sensor software reports one wrong height. My part was the detector.',
     figure: '120/120',
@@ -55,13 +62,11 @@ export const featured = [
   },
 ]
 
-export const more = [
-  ['triagemate', 'Service desk triage co-pilot. Team hackathon project.'],
-  ['asset', 'LSTM and ARIMA against a naive baseline on simulated prices. Neither wins.'],
-  ['rl', 'Q-learning and SARSA from scratch in NumPy.'],
-  ['portfolio', 'Markowitz portfolio optimisation on synthetic data.'],
-  ['weather', 'LSTM temperature forecasting on synthetic data with a known noise floor.'],
-].map(([id, line]) => ({ name: byId[id].name, line, href: study(id) }))
+// Every other finished project, in the order they are listed.
+export const more = ['triagemate', 'asset', 'rl', 'portfolio', 'weather'].map((id) => ({
+  ...byId[id],
+  href: study(id),
+}))
 
 export const building = 'Maintenance Copilot: an agent for industrial compressor maintenance. No results to show yet.'
 

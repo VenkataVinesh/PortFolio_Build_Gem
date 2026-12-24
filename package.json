@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",
-    "test": "node --test \"src/**/*.test.js\"",
+    "test": "node --test src/redirect.test.js src/vigiloop.test.js",
     "preview": "vite preview"
   },
   "dependencies": {

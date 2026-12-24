@@ -12,7 +12,7 @@ export const asset = (path) => (import.meta.env?.BASE_URL ?? '/') + path.replace
 
 export const links = [
   { label: 'Résumé', href: asset(resumes[0].file) },
-  { label: 'CV (français)', href: asset(resumes[1].file) },
+  { label: 'CV (français)', lang: 'fr', href: asset(resumes[1].file) },
   { label: 'GitHub', href: profile.github },
   { label: 'LinkedIn', href: profile.linkedin },
   { label: 'Email', href: `mailto:${profile.email}` },
@@ -73,4 +73,7 @@ export const building = 'Maintenance Copilot: an agent for industrial compressor
 export const about =
   'I am at Mahindra University in Hyderabad and spending my final year at École Centrale de Lyon, on the Lyon Centrale Digital Lab programme. I work on signal processing, time-series forecasting and applications of language models.'
 
-export const where = `${profile.seeking.where} ${profile.seeking.note}`
+export const where = `Based in Lyon. Available 1 March to 31 August 2027. ${profile.seeking.where} ${profile.seeking.note}`
+
+// The words a recruiter scans for. Each appears in the full skills list on the same page.
+export const coreSkills = ['Python', 'PyTorch', 'FastAPI', 'TypeScript', 'React', 'Docker', 'Time-series forecasting', 'Signal processing', 'LLM pipelines']

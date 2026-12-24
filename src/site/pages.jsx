@@ -3,7 +3,7 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import { projects, projectDetails, skills, experience, certification, resumes } from '../data.js'
 import {
-  about, asset, building, education, featured, goal, languages, links, more, profile, sentence, where,
+  about, asset, building, coreSkills, education, featured, goal, languages, links, more, profile, sentence, where,
 } from './content.js'
 import curve from './curve.json'
 import { oldRoute } from './redirect.js'
@@ -14,7 +14,7 @@ const name = profile.name
 function Links() {
   return (
     <nav className="links" aria-label="Contact and résumé">
-      {links.map((l) => <a key={l.label} href={l.href}>{l.label}</a>)}
+      {links.map((l) => <a key={l.label} href={l.href} lang={l.lang}>{l.label}</a>)}
     </nav>
   )
 }
@@ -38,6 +38,7 @@ const total = phishing[0][1] + phishing[0][2] + phishing[0][3]
 function Squares() {
   return (
     <figure className="squares">
+      <h2>VigiLoop on 50 scam emails</h2>
       <div className="grid" role="img"
         aria-label={`Of ${total} scam emails, rules alone marked ${rulesOnly} as suspicious. Adding the Apertus model marked ${withModel}.`}>
         {Array.from({ length: total }, (_, i) => (
@@ -56,7 +57,7 @@ function Squares() {
   )
 }
 
-const Tags = ({ items }) => <ul className="tags" aria-label="Tools">{items.map((t) => <li key={t}>{t}</li>)}</ul>
+const Tags = ({ items, label = 'Tools' }) => <ul className="tags" aria-label={label}>{items.map((t) => <li key={t}>{t}</li>)}</ul>
 
 const sections = [['work', 'Best work'], ['more', 'All projects'], ['resume', 'Résumé'], ['contact', 'Contact']]
 
@@ -75,6 +76,9 @@ function Home() {
       </header>
 
       <main>
+        <div className="core">
+          <Tags items={coreSkills} label="Core skills" />
+        </div>
         <Squares />
 
         <section aria-labelledby="work">
